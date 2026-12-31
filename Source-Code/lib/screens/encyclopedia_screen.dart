@@ -167,29 +167,69 @@ class _EncyclopediaScreenState extends State<EncyclopediaScreen> {
                         }),
                         const SizedBox(height: 12),
                         Text(
-                          'All Entries',
+                          'All Entries by Category',
                           style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
                         ),
                         const SizedBox(height: 8),
-                      ],
-                      ...filtered.map(
-                        (disaster) => DisasterCard(
-                          disaster: disaster,
-                          isBookmarked: widget.bookmarkedIds.contains(disaster.id),
-                          onToggleBookmark: () => widget.onToggleBookmark(disaster.id),
-                          onTap: () {
-                            Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => DisasterDetailScreen(
-                                  disaster: disaster,
-                                  isBookmarked: widget.bookmarkedIds.contains(disaster.id),
-                                  onToggleBookmark: () => widget.onToggleBookmark(disaster.id),
-                                ),
+                        ...DisasterCategory.values.expand((cat) {
+                          final catDisasters = filtered.where((d) => d.category == cat).toList();
+                          if (catDisasters.isEmpty) return const <Widget>[];
+                          return [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 8, bottom: 6),
+                              child: Row(
+                                children: [
+                                  Icon(cat.icon, size: 18, color: cat.color),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    cat.label,
+                                    style: theme.textTheme.titleSmall?.copyWith(
+                                      color: cat.color,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ],
                               ),
-                            );
-                          },
+                            ),
+                            ...catDisasters.map(
+                              (disaster) => DisasterCard(
+                                disaster: disaster,
+                                isBookmarked: widget.bookmarkedIds.contains(disaster.id),
+                                onToggleBookmark: () => widget.onToggleBookmark(disaster.id),
+                                onTap: () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => DisasterDetailScreen(
+                                        disaster: disaster,
+                                        isBookmarked: widget.bookmarkedIds.contains(disaster.id),
+                                        onToggleBookmark: () => widget.onToggleBookmark(disaster.id),
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ];
+                        }),
+                      ] else
+                        ...filtered.map(
+                          (disaster) => DisasterCard(
+                            disaster: disaster,
+                            isBookmarked: widget.bookmarkedIds.contains(disaster.id),
+                            onToggleBookmark: () => widget.onToggleBookmark(disaster.id),
+                            onTap: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => DisasterDetailScreen(
+                                    disaster: disaster,
+                                    isBookmarked: widget.bookmarkedIds.contains(disaster.id),
+                                    onToggleBookmark: () => widget.onToggleBookmark(disaster.id),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
                         ),
-                      ),
                     ],
                   ),
           ),
