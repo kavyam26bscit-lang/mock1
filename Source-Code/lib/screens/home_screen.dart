@@ -8,6 +8,7 @@ import 'disaster_detail_screen.dart';
 import 'earthquake_awareness_screen.dart';
 import 'flood_awareness_screen.dart';
 import 'landslide_awareness_screen.dart';
+import 'quick_reference_screen.dart';
 import 'response_guide_screen.dart';
 import 'safety_instructions_screen.dart';
 import 'tsunami_awareness_screen.dart';
@@ -81,6 +82,29 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
+          Card(
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              leading: CircleAvatar(
+                backgroundColor: theme.colorScheme.primaryContainer,
+                child: Icon(Icons.flash_on, color: theme.colorScheme.onPrimaryContainer),
+              ),
+              title: const Text('Quick Reference', style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: const Text('At-a-glance warning signs and immediate actions'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => QuickReferenceScreen(
+                      bookmarkedIds: bookmarkedIds,
+                      onToggleBookmark: onToggleBookmark,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
           Card(
             child: ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
