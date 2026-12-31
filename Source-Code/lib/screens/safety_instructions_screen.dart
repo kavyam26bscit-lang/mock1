@@ -54,6 +54,40 @@ class SafetyInstructionsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           Text(
+            'Most Important Safety Steps',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          const _CriticalStepCard(
+            stepNumber: '1',
+            title: 'Decide: Evacuate or Shelter in Place',
+            detail:
+                'Leave immediately if ordered or threatened by fire, tsunami, or flood. Shelter in an interior, lowest-floor room for tornadoes or severe storms.',
+            icon: Icons.directions_run,
+          ),
+          const _CriticalStepCard(
+            stepNumber: '2',
+            title: 'Protect Your Head, Neck & Airway',
+            detail:
+                'Drop, Cover, and Hold On during shaking. Cover your nose and mouth with an N95 mask or damp cloth if smoke, ash, or dust is present.',
+            icon: Icons.masks,
+          ),
+          const _CriticalStepCard(
+            stepNumber: '3',
+            title: 'Avoid Secondary Hazards',
+            detail:
+                'Never walk or drive through floodwaters, stay away from downed power lines, and shut off gas mains only if you smell a leak or hear hissing.',
+            icon: Icons.warning_amber_rounded,
+          ),
+          const _CriticalStepCard(
+            stepNumber: '4',
+            title: 'Communicate & Signal Smartly',
+            detail:
+                'Send text messages instead of voice calls to keep networks open, use a whistle or flashlight to signal rescuers, and monitor official alerts.',
+            icon: Icons.cell_tower,
+          ),
+          const SizedBox(height: 18),
+          Text(
             'Response by Disaster Type',
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
           ),
@@ -116,6 +150,75 @@ class SafetyInstructionsScreen extends StatelessWidget {
             );
           }),
         ],
+      ),
+    );
+  }
+}
+
+class _CriticalStepCard extends StatelessWidget {
+  final String stepNumber;
+  final String title;
+  final String detail;
+  final IconData icon;
+
+  const _CriticalStepCard({
+    required this.stepNumber,
+    required this.title,
+    required this.detail,
+    required this.icon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CircleAvatar(
+              radius: 16,
+              backgroundColor: theme.colorScheme.error.withValues(alpha: 0.14),
+              child: Text(
+                stepNumber,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.error,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(icon, size: 18, color: theme.colorScheme.error),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          title,
+                          style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    detail,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                      height: 1.4,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
