@@ -175,6 +175,22 @@ const List<_QuizQuestion> _quizQuestions = [
     correctIndex: 0,
     explanation: 'Even 15 cm (6 inches) of fast-moving floodwater can sweep a person away.',
   ),
+  _QuizQuestion(
+    question: 'What is the difference between a Watch and a Warning?',
+    options: [
+      'A Watch means act now; a Warning means conditions are favorable',
+      'A Watch means conditions are favorable; a Warning means act now',
+      'They mean the exact same thing',
+    ],
+    correctIndex: 1,
+    explanation: 'A Watch means be prepared; a Warning means the hazard is imminent or occurring.',
+  ),
+  _QuizQuestion(
+    question: 'Which disaster management phase includes building levees and seismic codes?',
+    options: ['Mitigation', 'Response', 'Recovery'],
+    correctIndex: 0,
+    explanation: 'Mitigation focuses on long-term actions that reduce or eliminate risk before a disaster.',
+  ),
 ];
 
 class AwarenessScreen extends StatefulWidget {
@@ -403,10 +419,31 @@ class _AwarenessScreenState extends State<AwarenessScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          Text(
-            'Quick Knowledge Check',
-            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Key Concepts Quiz',
+                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+              ),
+              if (_selectedAnswers.isNotEmpty)
+                TextButton.icon(
+                  onPressed: () => setState(() => _selectedAnswers.clear()),
+                  icon: const Icon(Icons.refresh, size: 18),
+                  label: const Text('Reset'),
+                ),
+            ],
           ),
+          if (_selectedAnswers.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              'Score: ${_selectedAnswers.entries.where((e) => _quizQuestions[e.key].correctIndex == e.value).length} / ${_quizQuestions.length} answered',
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.primary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
           const SizedBox(height: 8),
           ..._quizQuestions.asMap().entries.map((entry) {
             final qIndex = entry.key;
