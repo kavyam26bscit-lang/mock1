@@ -40,7 +40,7 @@ class HomeScreen extends StatelessWidget {
         centerTitle: false,
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
         children: [
           Container(
             padding: const EdgeInsets.all(20),
@@ -53,7 +53,7 @@ class HomeScreen extends StatelessWidget {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(22),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,7 +67,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Explore causes, warning signs, and step-by-step safety plans for ${disasters.length} major disasters.',
+                  'Your pocket encyclopedia for ${disasters.length} major disasters, preparation checklists, and emergency response.',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onPrimary.withValues(alpha: 0.9),
                   ),
@@ -81,222 +81,65 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          Card(
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              leading: CircleAvatar(
-                backgroundColor: theme.colorScheme.primaryContainer,
-                child: Icon(Icons.flash_on, color: theme.colorScheme.onPrimaryContainer),
-              ),
-              title: const Text('Quick Reference', style: TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: const Text('At-a-glance warning signs and immediate actions'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => QuickReferenceScreen(
-                      bookmarkedIds: bookmarkedIds,
-                      onToggleBookmark: onToggleBookmark,
+          const SizedBox(height: 20),
+          Text(
+            'Quick Actions',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: _QuickActionTile(
+                  icon: Icons.flash_on,
+                  label: 'Quick Reference',
+                  color: const Color(0xFFB91C1C),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => QuickReferenceScreen(
+                        bookmarkedIds: bookmarkedIds,
+                        onToggleBookmark: onToggleBookmark,
+                      ),
                     ),
                   ),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 10),
-          Card(
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              leading: CircleAvatar(
-                backgroundColor: theme.colorScheme.primaryContainer,
-                child: Icon(Icons.format_list_numbered, color: theme.colorScheme.onPrimaryContainer),
+                ),
               ),
-              title: const Text('Step-by-Step Response Guide', style: TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: const Text('5-step emergency action plan from alert to recovery'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const ResponseGuideScreen(),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _QuickActionTile(
+                  icon: Icons.emergency,
+                  label: 'Safety Rules',
+                  color: const Color(0xFFD95D39),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const SafetyInstructionsScreen()),
                   ),
-                );
-              },
-            ),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 10),
-          Card(
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              leading: CircleAvatar(
-                backgroundColor: theme.colorScheme.errorContainer,
-                child: Icon(Icons.emergency, color: theme.colorScheme.onErrorContainer),
-              ),
-              title: const Text('Safety Instructions', style: TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: const Text('How to respond during an active disaster'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const SafetyInstructionsScreen(),
+          Row(
+            children: [
+              Expanded(
+                child: _QuickActionTile(
+                  icon: Icons.format_list_numbered,
+                  label: 'Response Guide',
+                  color: const Color(0xFF2B6CB0),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const ResponseGuideScreen()),
                   ),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 10),
-          Card(
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              leading: CircleAvatar(
-                backgroundColor: const Color(0xFFD95D39).withValues(alpha: 0.16),
-                child: const Icon(Icons.landscape, color: Color(0xFFD95D39)),
+                ),
               ),
-              title: const Text('Landslide Awareness', style: TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: const Text('Causes, warning signs, and slope safety'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const LandslideAwarenessScreen(),
-                  ),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 10),
-          Card(
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              leading: CircleAvatar(
-                backgroundColor: const Color(0xFF0D9488).withValues(alpha: 0.16),
-                child: const Icon(Icons.tsunami, color: Color(0xFF0D9488)),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _QuickActionTile(
+                  icon: Icons.health_and_safety,
+                  label: '72-Hr Kit',
+                  color: const Color(0xFF0D9488),
+                  onTap: onOpenPreparedness,
+                ),
               ),
-              title: const Text('Tsunami Awareness', style: TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: const Text('Natural warning signs and high-ground safety'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const TsunamiAwarenessScreen(),
-                  ),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 10),
-          Card(
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              leading: CircleAvatar(
-                backgroundColor: const Color(0xFF2B6CB0).withValues(alpha: 0.16),
-                child: const Icon(Icons.cyclone, color: Color(0xFF2B6CB0)),
-              ),
-              title: const Text('Cyclone Awareness', style: TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: const Text('Storm preparation, eye-of-storm safety, and recovery'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const CycloneAwarenessScreen(),
-                  ),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 10),
-          Card(
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              leading: CircleAvatar(
-                backgroundColor: const Color(0xFFD95D39).withValues(alpha: 0.16),
-                child: const Icon(Icons.waves, color: Color(0xFFD95D39)),
-              ),
-              title: const Text('Earthquake Awareness', style: TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: const Text('Simple explanation and Drop, Cover, Hold On'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const EarthquakeAwarenessScreen(),
-                  ),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 10),
-          Card(
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              leading: CircleAvatar(
-                backgroundColor: const Color(0xFFD95D39).withValues(alpha: 0.16),
-                child: const Icon(Icons.landscape, color: Color(0xFFD95D39)),
-              ),
-              title: const Text('Landslide Awareness', style: TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: const Text('Causes, warning signs, and slope safety'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const LandslideAwarenessScreen(),
-                  ),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 10),
-          Card(
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              leading: CircleAvatar(
-                backgroundColor: const Color(0xFF0D9488).withValues(alpha: 0.16),
-                child: const Icon(Icons.flood, color: Color(0xFF0D9488)),
-              ),
-              title: const Text('Flood Awareness', style: TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: const Text('Flood preparation, warning signs, and safety'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const FloodAwarenessScreen(),
-                  ),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 10),
-          Card(
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              leading: CircleAvatar(
-                backgroundColor: theme.colorScheme.tertiaryContainer,
-                child: Icon(Icons.compare_arrows, color: theme.colorScheme.onTertiaryContainer),
-              ),
-              title: const Text('Causes & Effects', style: TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: const Text('Learn what triggers disasters and their impacts'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const CausesEffectsScreen(),
-                  ),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 10),
-          Card(
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              leading: CircleAvatar(
-                backgroundColor: theme.colorScheme.secondaryContainer,
-                child: Icon(Icons.health_and_safety, color: theme.colorScheme.onSecondaryContainer),
-              ),
-              title: const Text('72-Hour Emergency Kit', style: TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: const Text('Check your essential supplies and readiness'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: onOpenPreparedness,
-            ),
+            ],
           ),
           const SizedBox(height: 20),
           Row(
@@ -306,10 +149,7 @@ class HomeScreen extends StatelessWidget {
                 'Categories',
                 style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
               ),
-              TextButton(
-                onPressed: onOpenEncyclopedia,
-                child: const Text('View all'),
-              ),
+              TextButton(onPressed: onOpenEncyclopedia, child: const Text('View all')),
             ],
           ),
           const SizedBox(height: 8),
@@ -374,6 +214,60 @@ class HomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Text(
+            'Hazard Awareness',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              ActionChip(
+                avatar: const Icon(Icons.flood, size: 18, color: Color(0xFF0D9488)),
+                label: const Text('Flood'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const FloodAwarenessScreen()),
+                ),
+              ),
+              ActionChip(
+                avatar: const Icon(Icons.waves, size: 18, color: Color(0xFFD95D39)),
+                label: const Text('Earthquake'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const EarthquakeAwarenessScreen()),
+                ),
+              ),
+              ActionChip(
+                avatar: const Icon(Icons.cyclone, size: 18, color: Color(0xFF2B6CB0)),
+                label: const Text('Cyclone'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const CycloneAwarenessScreen()),
+                ),
+              ),
+              ActionChip(
+                avatar: const Icon(Icons.tsunami, size: 18, color: Color(0xFF0D9488)),
+                label: const Text('Tsunami'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const TsunamiAwarenessScreen()),
+                ),
+              ),
+              ActionChip(
+                avatar: const Icon(Icons.landscape, size: 18, color: Color(0xFFD95D39)),
+                label: const Text('Landslide'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const LandslideAwarenessScreen()),
+                ),
+              ),
+              ActionChip(
+                avatar: const Icon(Icons.compare_arrows, size: 18, color: Color(0xFF7C3AED)),
+                label: const Text('Causes & Effects'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const CausesEffectsScreen()),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Text(
             'Featured Guides',
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
           ),
@@ -411,6 +305,56 @@ class HomeScreen extends StatelessWidget {
             );
           }),
         ],
+      ),
+    );
+  }
+}
+
+class _QuickActionTile extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
+
+  const _QuickActionTile({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+          child: Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(icon, color: color, size: 20),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
