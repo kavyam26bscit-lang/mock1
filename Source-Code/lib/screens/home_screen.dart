@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/disaster.dart';
 import 'category_guide_screen.dart';
 import 'causes_effects_screen.dart';
+import 'cyclone_awareness_screen.dart';
 import 'disaster_detail_screen.dart';
 import 'earthquake_awareness_screen.dart';
 import 'flood_awareness_screen.dart';
@@ -91,6 +92,26 @@ class HomeScreen extends StatelessWidget {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const SafetyInstructionsScreen(),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              leading: CircleAvatar(
+                backgroundColor: const Color(0xFF2B6CB0).withValues(alpha: 0.16),
+                child: const Icon(Icons.cyclone, color: Color(0xFF2B6CB0)),
+              ),
+              title: const Text('Cyclone Awareness', style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: const Text('Storm preparation, eye-of-storm safety, and recovery'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const CycloneAwarenessScreen(),
                   ),
                 );
               },
