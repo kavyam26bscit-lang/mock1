@@ -68,6 +68,8 @@ class TsunamiAwarenessScreen extends StatelessWidget {
               'Move immediately to high ground (at least 30 m / 100 ft elevation) or far inland—do not wait for an official siren.',
               'Never go to the beach to watch a receding ocean; the wave can arrive within minutes.',
               'If caught in tsunami water, grab onto a floating object and let the current carry you.',
+              'If you cannot reach high ground, go to the 3rd floor or higher of a sturdy concrete building.',
+              'Evacuate on foot if roads are jammed; if on a boat at sea, stay in deep water—do not return to harbor.',
             ],
           ),
           const SizedBox(height: 16),
