@@ -54,6 +54,60 @@ class SafetyInstructionsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           Text(
+            'Quick Do & Don\'t',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 18),
+                            const SizedBox(width: 6),
+                            Text('DO', style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800)),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        const Text('• Follow official alerts\n• Protect head & airway\n• Move to high ground', style: TextStyle(fontSize: 12, height: 1.4)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            const Icon(Icons.cancel, color: Color(0xFFDC2626), size: 18),
+                            const SizedBox(width: 6),
+                            Text('DON\'T', style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800)),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        const Text('• Drive in floodwater\n• Touch downed wires\n• Wait for visual proof', style: TextStyle(fontSize: 12, height: 1.4)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          Text(
             'Most Important Safety Steps',
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
           ),
