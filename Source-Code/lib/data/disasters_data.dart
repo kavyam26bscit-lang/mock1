@@ -183,6 +183,8 @@ const List<Disaster> disastersData = [
     duringSteps: [
       'Evacuate immediately when advised—do not wait until flames are visible.',
       'Close all windows, vents, and doors to prevent embers from entering.',
+      'Stay low under smoke where air is cleaner; test closed doors with the back of your hand before opening.',
+      'If clothing catches fire: Stop, Drop, and Roll until flames are out.',
       'If trapped in a vehicle, park in an area clear of vegetation, keep windows up, and stay low.',
     ],
     afterSteps: [
