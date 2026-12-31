@@ -58,6 +58,11 @@ class _PreparednessScreenState extends State<PreparednessScreen> {
     await widget.storage.saveCheckedKitItems(_checkedIds);
   }
 
+  Future<void> _resetChecklist() async {
+    setState(() => _checkedIds.clear());
+    await widget.storage.saveCheckedKitItems(_checkedIds);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -67,7 +72,15 @@ class _PreparednessScreenState extends State<PreparednessScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Preparation Guide', style: TextStyle(fontWeight: FontWeight.w800)),
+        title: const Text('Preparation Checklist', style: TextStyle(fontWeight: FontWeight.w800)),
+        actions: [
+          if (_checkedIds.isNotEmpty)
+            IconButton(
+              icon: const Icon(Icons.refresh),
+              tooltip: 'Reset checklist',
+              onPressed: _resetChecklist,
+            ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
