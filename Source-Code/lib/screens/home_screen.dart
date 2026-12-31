@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/disaster.dart';
 import 'disaster_detail_screen.dart';
+import 'safety_instructions_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   final List<Disaster> disasters;
@@ -72,6 +73,26 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
+          Card(
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              leading: CircleAvatar(
+                backgroundColor: theme.colorScheme.errorContainer,
+                child: Icon(Icons.emergency, color: theme.colorScheme.onErrorContainer),
+              ),
+              title: const Text('Safety Instructions', style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: const Text('How to respond during an active disaster'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const SafetyInstructionsScreen(),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
           Card(
             child: ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
