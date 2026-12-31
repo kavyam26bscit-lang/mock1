@@ -47,6 +47,41 @@ const List<_DisasterTypeInfo> _disasterTypes = [
   ),
 ];
 
+class _ConceptExample {
+  final String concept;
+  final String simpleExample;
+
+  const _ConceptExample({required this.concept, required this.simpleExample});
+}
+
+const List<_ConceptExample> _conceptExamples = [
+  _ConceptExample(
+    concept: 'Magnitude vs. Intensity (Earthquakes)',
+    simpleExample:
+        'Think of a lightbulb: Magnitude is the bulb\'s wattage (total energy released), while Intensity is how bright it looks from where you are standing.',
+  ),
+  _ConceptExample(
+    concept: 'Storm Surge (Hurricanes)',
+    simpleExample:
+        'Imagine blowing hard across a full bathtub—the wind pushes the water up and over one side of the tub onto the floor.',
+  ),
+  _ConceptExample(
+    concept: 'Flash Flood',
+    simpleExample:
+        'Pouring a bucket of water onto dry garden soil lets it soak in, but pouring it onto a paved driveway makes it rush away immediately.',
+  ),
+  _ConceptExample(
+    concept: 'Liquefaction',
+    simpleExample:
+        'Like tapping wet sand at the beach with your foot until it turns mushy and your foot sinks—shaking makes water-logged soil act like liquid.',
+  ),
+  _ConceptExample(
+    concept: 'Ember Attack (Wildfires)',
+    simpleExample:
+        'Just like wind carrying glowing sparks from a campfire onto dry leaves yards away, wildfire embers can start new fires far ahead of the flames.',
+  ),
+];
+
 class _MythFact {
   final String myth;
   final String fact;
@@ -211,6 +246,45 @@ class _AwarenessScreenState extends State<AwarenessScreen> {
               ),
             );
           }),
+          const SizedBox(height: 16),
+          Text(
+            'Concepts with Simple Examples',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          ..._conceptExamples.map(
+            (item) => Card(
+              margin: const EdgeInsets.only(bottom: 10),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(Icons.lightbulb_outline, color: theme.colorScheme.primary, size: 20),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            item.concept,
+                            style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      item.simpleExample,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
           const SizedBox(height: 16),
           Text(
             'Myth vs. Fact',
