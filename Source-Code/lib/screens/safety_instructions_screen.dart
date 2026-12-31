@@ -140,6 +140,13 @@ class SafetyInstructionsScreen extends StatelessWidget {
                 'Send text messages instead of voice calls to keep networks open, use a whistle or flashlight to signal rescuers, and monitor official alerts.',
             icon: Icons.cell_tower,
           ),
+          const _CriticalStepCard(
+            stepNumber: '5',
+            title: 'Check on Vulnerable Neighbors & Pets',
+            detail:
+                'Assist children, elderly neighbors, and people with mobility needs if safe to do so, and bring pets indoors or into carriers before evacuating.',
+            icon: Icons.pets,
+          ),
           const SizedBox(height: 18),
           Text(
             'Response by Disaster Type',
