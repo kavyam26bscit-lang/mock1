@@ -28,3 +28,7 @@ git_co,[BACKSPACE]mmit_-m_[RSHIFT]'prompy[BACKSPACE]t7[RSHIFT][RSHIFT][RSHIFT][R
 git_push
 prompt_8-_provide_topic-specific_explanations_for_every_disaster_categoru[BACKSPACE]y
 git_add_.
+git_commit_-m_[RSHIFT]'prompt8[RSHIFT]'
+git_push
+prompt_9-add_simple_examples_to_help_users_understand_disaster-related_concepts
+git_add_.
