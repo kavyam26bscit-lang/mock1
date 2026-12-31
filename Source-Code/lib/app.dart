@@ -1,47 +1,95 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/calculator_screen.dart';
-import 'screens/dashboard_screen.dart';
-import 'screens/guide_screen.dart';
-import 'screens/history_screen.dart';
+import 'data/disasters_data.dart';
+import 'models/disaster.dart';
+import 'screens/encyclopedia_screen.dart';
+import 'screens/preparedness_screen.dart';
+import 'screens/saved_screen.dart';
+import 'services/storage_service.dart';
 import 'theme/app_theme.dart';
 
-class RainWaterApp extends StatefulWidget {
-  const RainWaterApp({super.key});
+class DisasteraApp extends StatefulWidget {
+  const DisasteraApp({super.key});
 
   @override
-  State<RainWaterApp> createState() => _RainWaterAppState();
+  State<DisasteraApp> createState() => _DisasteraAppState();
 }
 
-class _RainWaterAppState extends State<RainWaterApp> {
-  final ThemeMode _themeMode = ThemeMode.system;
+class _DisasteraAppState extends State<DisasteraApp> {
+  final StorageService _storage = StorageService();
   int _selectedIndex = 0;
+  Set<String> _bookmarkedIds = <String>{};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBookmarks();
+  }
+
+  Future<void> _loadBookmarks() async {
+    final loaded = await _storage.loadBookmarks();
+    if (!mounted) return;
+    setState(() => _bookmarkedIds = loaded);
+  }
+
+  Future<void> _toggleBookmark(String id) async {
+    setState(() {
+      if (_bookmarkedIds.contains(id)) {
+        _bookmarkedIds.remove(id);
+      } else {
+        _bookmarkedIds.add(id);
+      }
+    });
+    await _storage.saveBookmarks(_bookmarkedIds);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final List<Disaster> bookmarkedDisasters =
+        disastersData.where((d) => _bookmarkedIds.contains(d.id)).toList();
+
     final destinations = <Widget>[
-      DashboardScreen(onCalculate: () => setState(() => _selectedIndex = 1)),
-      const CalculatorScreen(),
-      const HistoryScreen(),
-      const GuideScreen(),
+      EncyclopediaScreen(
+        disasters: disastersData,
+        bookmarkedIds: _bookmarkedIds,
+        onToggleBookmark: _toggleBookmark,
+      ),
+      SavedScreen(
+        savedDisasters: bookmarkedDisasters,
+        bookmarkedIds: _bookmarkedIds,
+        onToggleBookmark: _toggleBookmark,
+        onBrowseAll: () => setState(() => _selectedIndex = 0),
+      ),
+      PreparednessScreen(storage: _storage),
     ];
 
     return MaterialApp(
-      title: 'RainWater Calculator',
+      title: 'Disastera',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: _themeMode,
+      themeMode: ThemeMode.system,
       home: Scaffold(
         body: IndexedStack(index: _selectedIndex, children: destinations),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _selectedIndex,
           onDestinationSelected: (index) => setState(() => _selectedIndex = index),
           destinations: const [
-            NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calculate'),
-            NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
-            NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Guide'),
+            NavigationDestination(
+              icon: Icon(Icons.menu_book_outlined),
+              selectedIcon: Icon(Icons.menu_book),
+              label: 'Encyclopedia',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.bookmark_border),
+              selectedIcon: Icon(Icons.bookmark),
+              label: 'Saved',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.health_and_safety_outlined),
+              selectedIcon: Icon(Icons.health_and_safety),
+              label: 'Preparedness',
+            ),
           ],
         ),
       ),
