@@ -23,3 +23,7 @@ git_commit_-m_[RSHIFT]'prompt16[RSHIFT]'
 git_push
 git_add_.prompt_17-design_a_disaster_preparation_checklist_for_users
 
+git_commit_-m_[RSHIFT]'prompt17[RSHIFT]'
+git_push
+git_add_.prompt18-create_a_step-bu-step_disaster_response_guide
+

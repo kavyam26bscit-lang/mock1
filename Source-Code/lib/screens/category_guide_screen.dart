@@ -9,12 +9,14 @@ class _CategoryTopic {
   final String monitoring;
   final List<String> primaryHazards;
   final String preparednessFocus;
+  final String realWorldExample;
 
   const _CategoryTopic({
     required this.mechanism,
     required this.monitoring,
     required this.primaryHazards,
     required this.preparednessFocus,
+    required this.realWorldExample,
   });
 }
 
@@ -29,6 +31,7 @@ const Map<DisasterCategory, _CategoryTopic> _categoryTopics = {
       'Rapid landslides, rockfalls, and soil liquefaction',
     ],
     preparednessFocus: 'Secure heavy furniture, know structural safe spots, and keep N95 masks and sturdy shoes nearby.',
+    realWorldExample: '2011 Tohoku Earthquake (Japan, Mw 9.1): A massive undersea fault rupture triggered violent shaking and a devastating tsunami.',
   ),
   DisasterCategory.meteorological: _CategoryTopic(
     mechanism:
@@ -40,6 +43,7 @@ const Map<DisasterCategory, _CategoryTopic> _categoryTopics = {
       'Coastal storm surge and intense squall-line rainfall',
     ],
     preparednessFocus: 'Identify an interior windowless safe room, board windows when warned, and keep a weather radio.',
+    realWorldExample: '2005 Hurricane Katrina (USA): A Category 5/3 tropical cyclone whose storm surge overwhelmed levees in New Orleans.',
   ),
   DisasterCategory.hydrological: _CategoryTopic(
     mechanism:
@@ -51,6 +55,7 @@ const Map<DisasterCategory, _CategoryTopic> _categoryTopics = {
       'Water contamination, sewage overflow, and mold',
     ],
     preparednessFocus: 'Know local flood/tsunami evacuation zones, never drive through water, and store clean drinking water.',
+    realWorldExample: '2022 Pakistan Monsoon Floods: Extreme seasonal rainfall submerged one-third of the country, affecting 33 million people.',
   ),
   DisasterCategory.climatological: _CategoryTopic(
     mechanism:
@@ -62,6 +67,7 @@ const Map<DisasterCategory, _CategoryTopic> _categoryTopics = {
       'Post-fire mudslides when rain falls on burned slopes',
     ],
     preparednessFocus: 'Create defensible space around homes, conserve water, and keep N95 masks for wildfire smoke.',
+    realWorldExample: '2019–2020 Australian Black Summer: Prolonged drought and heatwaves fueled bushfires across 24 million hectares.',
   ),
   DisasterCategory.biological: _CategoryTopic(
     mechanism:
@@ -73,6 +79,7 @@ const Map<DisasterCategory, _CategoryTopic> _categoryTopics = {
       'Misinformation delaying effective public health measures',
     ],
     preparednessFocus: 'Maintain a 2-week supply of medications and hygiene items, stay up to date on vaccines, and follow verified health guidance.',
+    realWorldExample: '2019–2023 COVID-19 Pandemic: A novel coronavirus (SARS-CoV-2) spread globally through respiratory transmission.',
   ),
 };
 
@@ -174,6 +181,29 @@ class CategoryGuideScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(topic.preparednessFocus, style: theme.textTheme.bodySmall?.copyWith(height: 1.4)),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.history_edu, size: 18, color: catColor),
+                      const SizedBox(width: 6),
+                      Text(
+                        'Real-World Example',
+                        style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800, color: catColor),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(topic.realWorldExample, style: theme.textTheme.bodySmall?.copyWith(height: 1.4)),
                 ],
               ),
             ),
