@@ -19,3 +19,7 @@ git_commit_-m_[RSHIFT]'prompt15[RSHIFT]'
 git_push
 git_add.[BACKSPACE]_.prompt_16-create_a_landslide_awarness_page_with_causes,warning_signs,and_safety_instructions
 
+git_commit_-m_[RSHIFT]'prompt16[RSHIFT]'
+git_push
+git_add_.prompt_17-design_a_disaster_preparation_checklist_for_users
+

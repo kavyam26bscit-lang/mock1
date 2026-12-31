@@ -8,6 +8,7 @@ import 'disaster_detail_screen.dart';
 import 'earthquake_awareness_screen.dart';
 import 'flood_awareness_screen.dart';
 import 'landslide_awareness_screen.dart';
+import 'response_guide_screen.dart';
 import 'safety_instructions_screen.dart';
 import 'tsunami_awareness_screen.dart';
 
@@ -80,6 +81,26 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
+          Card(
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              leading: CircleAvatar(
+                backgroundColor: theme.colorScheme.primaryContainer,
+                child: Icon(Icons.format_list_numbered, color: theme.colorScheme.onPrimaryContainer),
+              ),
+              title: const Text('Step-by-Step Response Guide', style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: const Text('5-step emergency action plan from alert to recovery'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const ResponseGuideScreen(),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
           Card(
             child: ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
