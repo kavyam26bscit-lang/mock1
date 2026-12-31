@@ -32,3 +32,10 @@ git_commit_-m_[RSHIFT]'prompt8[RSHIFT]'
 git_push
 prompt_9-add_simple_examples_to_help_users_understand_disaster-related_concepts
 git_add_.
+git_commit_-m_[RSHIFT]'prompt9[RSHIFT]'
+git_push
+git_add_.prompt_10-create_an_educational_page_explaining_disaster_causes_and_effects
+
+git_p[BACKSPACE]commit_-m[RSHIFT]_[RSHIFT]'prompt10[RSHIFT]'
+git_push
+prompt_11-design_a_disaster_encyclopedia_with_seperate_topics_and_explanations

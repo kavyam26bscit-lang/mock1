@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/disaster.dart';
 import '../widgets/disaster_card.dart';
+import 'category_guide_screen.dart';
 import 'disaster_detail_screen.dart';
 
 class EncyclopediaScreen extends StatefulWidget {
@@ -24,9 +25,25 @@ class _EncyclopediaScreenState extends State<EncyclopediaScreen> {
   String _query = '';
   DisasterCategory? _selectedCategory;
 
+  String _categorySummary(DisasterCategory cat) {
+    switch (cat) {
+      case DisasterCategory.geological:
+        return 'Earthquakes, volcanoes, and landslides driven by Earth\'s crust.';
+      case DisasterCategory.meteorological:
+        return 'Hurricanes, tornadoes, and severe atmospheric storms.';
+      case DisasterCategory.hydrological:
+        return 'Floods and tsunamis caused by water movement or displacement.';
+      case DisasterCategory.climatological:
+        return 'Wildfires and droughts shaped by heat and rainfall deficits.';
+      case DisasterCategory.biological:
+        return 'Pandemics and biohazards involving infectious pathogens.';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final showTopics = _query.trim().isEmpty && _selectedCategory == null;
     final filtered = widget.disasters.where((d) {
       final matchesCategory = _selectedCategory == null || d.category == _selectedCategory;
       final q = _query.trim().toLowerCase();
@@ -108,28 +125,72 @@ class _EncyclopediaScreenState extends State<EncyclopediaScreen> {
                       ],
                     ),
                   )
-                : ListView.builder(
+                : ListView(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                    itemCount: filtered.length,
-                    itemBuilder: (context, index) {
-                      final disaster = filtered[index];
-                      return DisasterCard(
-                        disaster: disaster,
-                        isBookmarked: widget.bookmarkedIds.contains(disaster.id),
-                        onToggleBookmark: () => widget.onToggleBookmark(disaster.id),
-                        onTap: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (_) => DisasterDetailScreen(
-                                disaster: disaster,
-                                isBookmarked: widget.bookmarkedIds.contains(disaster.id),
-                                onToggleBookmark: () => widget.onToggleBookmark(disaster.id),
+                    children: [
+                      if (showTopics) ...[
+                        Text(
+                          'Topics',
+                          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                        ),
+                        const SizedBox(height: 8),
+                        ...DisasterCategory.values.map((cat) {
+                          final count = widget.disasters.where((d) => d.category == cat).length;
+                          return Card(
+                            margin: const EdgeInsets.only(bottom: 10),
+                            child: ListTile(
+                              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                              leading: CircleAvatar(
+                                backgroundColor: cat.color.withValues(alpha: 0.14),
+                                child: Icon(cat.icon, color: cat.color),
                               ),
+                              title: Text(
+                                '${cat.label} ($count)',
+                                style: const TextStyle(fontWeight: FontWeight.w700),
+                              ),
+                              subtitle: Text(_categorySummary(cat)),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: () {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => CategoryGuideScreen(
+                                      category: cat,
+                                      disasters: widget.disasters,
+                                      bookmarkedIds: widget.bookmarkedIds,
+                                      onToggleBookmark: widget.onToggleBookmark,
+                                    ),
+                                  ),
+                                );
+                              },
                             ),
                           );
-                        },
-                      );
-                    },
+                        }),
+                        const SizedBox(height: 12),
+                        Text(
+                          'All Entries',
+                          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                        ),
+                        const SizedBox(height: 8),
+                      ],
+                      ...filtered.map(
+                        (disaster) => DisasterCard(
+                          disaster: disaster,
+                          isBookmarked: widget.bookmarkedIds.contains(disaster.id),
+                          onToggleBookmark: () => widget.onToggleBookmark(disaster.id),
+                          onTap: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => DisasterDetailScreen(
+                                  disaster: disaster,
+                                  isBookmarked: widget.bookmarkedIds.contains(disaster.id),
+                                  onToggleBookmark: () => widget.onToggleBookmark(disaster.id),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
                   ),
           ),
         ],
