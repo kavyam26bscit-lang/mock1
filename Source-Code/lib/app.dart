@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'data/disasters_data.dart';
 import 'models/disaster.dart';
+import 'screens/awareness_screen.dart';
 import 'screens/encyclopedia_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/preparedness_screen.dart';
@@ -55,13 +56,14 @@ class _DisasteraAppState extends State<DisasteraApp> {
         bookmarkedIds: _bookmarkedIds,
         onToggleBookmark: _toggleBookmark,
         onOpenEncyclopedia: () => setState(() => _selectedIndex = 1),
-        onOpenPreparedness: () => setState(() => _selectedIndex = 3),
+        onOpenPreparedness: () => setState(() => _selectedIndex = 4),
       ),
       EncyclopediaScreen(
         disasters: disastersData,
         bookmarkedIds: _bookmarkedIds,
         onToggleBookmark: _toggleBookmark,
       ),
+      const AwarenessScreen(),
       SavedScreen(
         savedDisasters: bookmarkedDisasters,
         bookmarkedIds: _bookmarkedIds,
@@ -92,6 +94,11 @@ class _DisasteraAppState extends State<DisasteraApp> {
               icon: Icon(Icons.menu_book_outlined),
               selectedIcon: Icon(Icons.menu_book),
               label: 'Encyclopedia',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.school_outlined),
+              selectedIcon: Icon(Icons.school),
+              label: 'Awareness',
             ),
             NavigationDestination(
               icon: Icon(Icons.bookmark_border),

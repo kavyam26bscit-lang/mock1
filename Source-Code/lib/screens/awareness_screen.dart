@@ -1,0 +1,238 @@
+import 'package:material_ui/material_ui.dart';
+
+class _MythFact {
+  final String myth;
+  final String fact;
+
+  const _MythFact({required this.myth, required this.fact});
+}
+
+class _QuizQuestion {
+  final String question;
+  final List<String> options;
+  final int correctIndex;
+  final String explanation;
+
+  const _QuizQuestion({
+    required this.question,
+    required this.options,
+    required this.correctIndex,
+    required this.explanation,
+  });
+}
+
+const List<_MythFact> _mythsAndFacts = [
+  _MythFact(
+    myth: 'Standing in a doorway is the safest place during an earthquake.',
+    fact: 'Modern doorways are no stronger than other parts of a house. Drop, Cover, and Hold On under a sturdy table.',
+  ),
+  _MythFact(
+    myth: 'You should open windows during a tornado to equalize pressure.',
+    fact: 'Opening windows wastes critical time and lets in dangerous wind and debris. Seek shelter immediately.',
+  ),
+  _MythFact(
+    myth: 'It is safe to drive through shallow floodwater if you have an SUV.',
+    fact: 'Just 30 cm (12 inches) of rushing water can float most vehicles. Turn Around, Don\'t Drown.',
+  ),
+  _MythFact(
+    myth: 'If the ocean suddenly pulls back, it is safe to walk on the exposed seafloor.',
+    fact: 'A sudden, unusual ocean recession is a classic tsunami warning sign. Move to high ground immediately.',
+  ),
+];
+
+const List<_QuizQuestion> _quizQuestions = [
+  _QuizQuestion(
+    question: 'What is the leading cause of hurricane-related fatalities?',
+    options: ['High winds', 'Storm surge & flooding', 'Lightning'],
+    correctIndex: 1,
+    explanation: 'Storm surge—the abnormal rise of water pushed ashore by winds—is historically the deadliest hazard.',
+  ),
+  _QuizQuestion(
+    question: 'What should you do first when an earthquake begins?',
+    options: ['Run outside immediately', 'Drop, Cover, and Hold On', 'Stand in a doorway'],
+    correctIndex: 1,
+    explanation: 'Dropping to your hands and knees and covering your head/neck protects you from falling debris.',
+  ),
+  _QuizQuestion(
+    question: 'How much moving water can knock an adult off their feet?',
+    options: ['15 cm (6 inches)', '60 cm (2 feet)', '1.2 meters (4 feet)'],
+    correctIndex: 0,
+    explanation: 'Even 15 cm (6 inches) of fast-moving floodwater can sweep a person away.',
+  ),
+];
+
+class AwarenessScreen extends StatefulWidget {
+  const AwarenessScreen({super.key});
+
+  @override
+  State<AwarenessScreen> createState() => _AwarenessScreenState();
+}
+
+class _AwarenessScreenState extends State<AwarenessScreen> {
+  final Map<int, int> _selectedAnswers = {};
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Disaster Awareness', style: TextStyle(fontWeight: FontWeight.w800)),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+        children: [
+          Card(
+            color: theme.colorScheme.primaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.school, color: theme.colorScheme.onPrimaryContainer),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Why Awareness Matters',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: theme.colorScheme.onPrimaryContainer,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Understanding how disasters form, recognizing early warning signs, and knowing what NOT to do can save lives in the critical first minutes of an emergency.',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onPrimaryContainer,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          Text(
+            'Myth vs. Fact',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          ..._mythsAndFacts.map(
+            (item) => Card(
+              margin: const EdgeInsets.only(bottom: 10),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.close, color: Color(0xFFDC2626), size: 20),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'Myth: ${item.myth}',
+                            style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 20),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'Fact: ${item.fact}',
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                              height: 1.4,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Quick Knowledge Check',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          ..._quizQuestions.asMap().entries.map((entry) {
+            final qIndex = entry.key;
+            final q = entry.value;
+            final selected = _selectedAnswers[qIndex];
+
+            return Card(
+              margin: const EdgeInsets.only(bottom: 12),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Q${qIndex + 1}. ${q.question}',
+                      style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 8),
+                    ...q.options.asMap().entries.map((opt) {
+                      final oIndex = opt.key;
+                      final isSelected = selected == oIndex;
+                      final isCorrect = oIndex == q.correctIndex;
+                      Color? tileColor;
+                      if (selected != null) {
+                        if (isCorrect) {
+                          tileColor = const Color(0xFF16A34A).withValues(alpha: 0.14);
+                        } else if (isSelected) {
+                          tileColor = const Color(0xFFDC2626).withValues(alpha: 0.14);
+                        }
+                      }
+
+                      return Container(
+                        margin: const EdgeInsets.only(bottom: 6),
+                        decoration: BoxDecoration(
+                          color: tileColor,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: isSelected
+                                ? theme.colorScheme.primary
+                                : theme.colorScheme.outlineVariant,
+                          ),
+                        ),
+                        child: ListTile(
+                          dense: true,
+                          title: Text(opt.value),
+                          onTap: () => setState(() => _selectedAnswers[qIndex] = oIndex),
+                        ),
+                      );
+                    }),
+                    if (selected != null) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        q.explanation,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            );
+          }),
+        ],
+      ),
+    );
+  }
+}
