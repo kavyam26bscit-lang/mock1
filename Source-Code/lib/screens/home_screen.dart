@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/disaster.dart';
+import 'category_guide_screen.dart';
 import 'disaster_detail_screen.dart';
 import 'safety_instructions_screen.dart';
 
@@ -135,7 +136,18 @@ class HomeScreen extends StatelessWidget {
                   child: Card(
                     child: InkWell(
                       borderRadius: BorderRadius.circular(18),
-                      onTap: onOpenEncyclopedia,
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => CategoryGuideScreen(
+                              category: cat,
+                              disasters: disasters,
+                              bookmarkedIds: bookmarkedIds,
+                              onToggleBookmark: onToggleBookmark,
+                            ),
+                          ),
+                        );
+                      },
                       child: Padding(
                         padding: const EdgeInsets.all(12),
                         child: Column(
