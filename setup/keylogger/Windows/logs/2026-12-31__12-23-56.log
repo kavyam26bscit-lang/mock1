@@ -4,3 +4,7 @@
 git_commit_-m_[RSHIFT]'prompt1[RSHIFT]'
 git_push
 des[BACKSPACE][BACKSPACE][BACKSPACE]prompt_2-[LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT]Design_a_simple_and_user-friendly_home_page_for_the_disatera_application[RIGHT]sgit_add_.
+git_commit_-m_[RSHIFT]'prompt2[RSHIFT]'
+git_push
+c[BACKSPACE]prompt_3-create_a_disastera[BACKSPACE]_awareness_saction_to_educate_users_about_different_disasters
+git_add_.

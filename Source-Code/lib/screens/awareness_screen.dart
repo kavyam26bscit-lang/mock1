@@ -1,5 +1,52 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/disaster.dart';
+
+class _DisasterTypeInfo {
+  final DisasterCategory category;
+  final String explanation;
+  final String examples;
+
+  const _DisasterTypeInfo({
+    required this.category,
+    required this.explanation,
+    required this.examples,
+  });
+}
+
+const List<_DisasterTypeInfo> _disasterTypes = [
+  _DisasterTypeInfo(
+    category: DisasterCategory.geological,
+    explanation:
+        'Originate from processes inside or on the Earth\'s crust, such as tectonic plate movement, magma pressure, or slope instability.',
+    examples: 'Earthquakes, Volcanic Eruptions, Landslides',
+  ),
+  _DisasterTypeInfo(
+    category: DisasterCategory.meteorological,
+    explanation:
+        'Caused by short-lived, severe atmospheric and weather events driven by temperature, pressure, and wind shear.',
+    examples: 'Hurricanes / Cyclones, Tornadoes, Severe Thunderstorms',
+  ),
+  _DisasterTypeInfo(
+    category: DisasterCategory.hydrological,
+    explanation:
+        'Triggered by the movement, distribution, or sudden displacement of large volumes of water.',
+    examples: 'Floods, Flash Floods, Tsunamis',
+  ),
+  _DisasterTypeInfo(
+    category: DisasterCategory.climatological,
+    explanation:
+        'Driven by long-term atmospheric patterns, prolonged heat, or extended precipitation deficits.',
+    examples: 'Wildfires, Droughts, Extreme Heatwaves',
+  ),
+  _DisasterTypeInfo(
+    category: DisasterCategory.biological,
+    explanation:
+        'Involve living organisms or infectious pathogens that spread across populations and strain public health.',
+    examples: 'Pandemics, Epidemics, Biohazards',
+  ),
+];
+
 class _MythFact {
   final String myth;
   final String fact;
@@ -114,6 +161,57 @@ class _AwarenessScreenState extends State<AwarenessScreen> {
             ),
           ),
           const SizedBox(height: 20),
+          Text(
+            'Types of Disasters',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          ..._disasterTypes.map((info) {
+            final cat = info.category;
+            return Card(
+              margin: const EdgeInsets.only(bottom: 10),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            color: cat.color.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Icon(cat.icon, color: cat.color, size: 20),
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          '${cat.label} Disasters',
+                          style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      info.explanation,
+                      style: theme.textTheme.bodySmall?.copyWith(height: 1.4),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Examples: ${info.examples}',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: cat.color,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }),
+          const SizedBox(height: 16),
           Text(
             'Myth vs. Fact',
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
