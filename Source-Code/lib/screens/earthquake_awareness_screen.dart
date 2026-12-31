@@ -74,6 +74,16 @@ class EarthquakeAwarenessScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
+          _SectionHeader(title: 'Safety by Location', icon: Icons.place_outlined, color: quakeColor),
+          const SizedBox(height: 8),
+          const _StepCard(
+            items: [
+              'In Bed: Stay in bed, curl up, and cover your head and neck with a pillow.',
+              'In a Vehicle: Pull over safely away from bridges, overpasses, and power lines; stay inside.',
+              'In a Store or Crowd: Move away from display shelves and glass; Drop, Cover, and Hold On.',
+            ],
+          ),
+          const SizedBox(height: 16),
           _SectionHeader(title: 'Before an Earthquake (Preparation)', icon: Icons.shield_outlined, color: quakeColor),
           const SizedBox(height: 8),
           const _StepCard(
