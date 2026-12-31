@@ -443,6 +443,24 @@ class _AwarenessScreenState extends State<AwarenessScreen> {
                 fontWeight: FontWeight.w700,
               ),
             ),
+            if (_selectedAnswers.length == _quizQuestions.length) ...[
+              const SizedBox(height: 8),
+              Card(
+                color: theme.colorScheme.primaryContainer,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Text(
+                    _selectedAnswers.entries.where((e) => _quizQuestions[e.key].correctIndex == e.value).length >= 4
+                        ? 'Great job! You have a strong grasp of key disaster safety concepts.'
+                        : 'Quiz complete! Review the explanations below and tap Reset to try again.',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onPrimaryContainer,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ],
           const SizedBox(height: 8),
           ..._quizQuestions.asMap().entries.map((entry) {
