@@ -54,6 +54,40 @@ class _ConceptExample {
   const _ConceptExample({required this.concept, required this.simpleExample});
 }
 
+class _ManagementTerm {
+  final String term;
+  final String definition;
+
+  const _ManagementTerm({required this.term, required this.definition});
+}
+
+const List<_ManagementTerm> _managementTerms = [
+  _ManagementTerm(
+    term: 'Mitigation',
+    definition: 'Long-term actions that reduce or eliminate disaster risk before an event, such as seismic building codes and flood levees.',
+  ),
+  _ManagementTerm(
+    term: 'Preparedness',
+    definition: 'Planning, drills, and stocking 72-hour emergency kits so households can respond effectively.',
+  ),
+  _ManagementTerm(
+    term: 'Response',
+    definition: 'Immediate actions taken during or right after a disaster to save lives, evacuate, and provide first aid.',
+  ),
+  _ManagementTerm(
+    term: 'Recovery',
+    definition: 'Short- and long-term efforts to restore utilities, rebuild homes, and return communities to normal.',
+  ),
+  _ManagementTerm(
+    term: 'Watch vs. Warning',
+    definition: 'A Watch means conditions are favorable for a hazard (be ready). A Warning means it is imminent or occurring (act now).',
+  ),
+  _ManagementTerm(
+    term: 'Evacuation vs. Shelter-in-Place',
+    definition: 'Evacuation means leaving a danger zone; Shelter-in-Place means staying indoors in a safe room when going outside is more dangerous.',
+  ),
+];
+
 const List<_ConceptExample> _conceptExamples = [
   _ConceptExample(
     concept: 'Magnitude vs. Intensity (Earthquakes)',
@@ -246,6 +280,40 @@ class _AwarenessScreenState extends State<AwarenessScreen> {
               ),
             );
           }),
+          const SizedBox(height: 16),
+          Text(
+            'Key Disaster Management Terms',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          ..._managementTerms.map(
+            (item) => Card(
+              margin: const EdgeInsets.only(bottom: 10),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.term,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: theme.colorScheme.primary,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      item.definition,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
           const SizedBox(height: 16),
           Text(
             'Concepts with Simple Examples',
