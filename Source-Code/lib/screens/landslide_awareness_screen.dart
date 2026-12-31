@@ -72,6 +72,16 @@ class LandslideAwarenessScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
+          _SectionHeader(title: 'Prevention & Slope Care', icon: Icons.shield_outlined, color: slideColor),
+          const SizedBox(height: 8),
+          const _InfoCard(
+            items: [
+              'Plant deep-rooted native ground cover on slopes to help anchor soil.',
+              'Keep hillside drainage channels, gutters, and culverts clear of leaves and debris.',
+              'Avoid parking or camping at the base of steep slopes or in narrow drainage valleys.',
+            ],
+          ),
+          const SizedBox(height: 16),
           _SectionHeader(title: 'Safety Instructions', icon: Icons.warning_amber_rounded, color: Color(0xFFDC2626)),
           const SizedBox(height: 8),
           const _InfoCard(

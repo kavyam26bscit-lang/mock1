@@ -16,3 +16,8 @@ git_commit_-m_[RSHIFT]'prompt28[RSHIFT]'
 git_push
 git_add_.prompt_29-improve_the_cyclone_information_section_with_preparation_steps
 
+git_commit_-m_[RSHIFT]'prompt29[RSHIFT]'
+git_commit_-m_[RSHIFT]'prompr[BACKSPACE]t29[RSHIFT]'
+git_push
+git_add_.prompt_30-improve_the_tsunami_information_section_with_safety_guidance
+
