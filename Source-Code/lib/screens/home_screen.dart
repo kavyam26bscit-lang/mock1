@@ -8,6 +8,7 @@ import 'disaster_detail_screen.dart';
 import 'earthquake_awareness_screen.dart';
 import 'flood_awareness_screen.dart';
 import 'safety_instructions_screen.dart';
+import 'tsunami_awareness_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   final List<Disaster> disasters;
@@ -92,6 +93,26 @@ class HomeScreen extends StatelessWidget {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const SafetyInstructionsScreen(),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              leading: CircleAvatar(
+                backgroundColor: const Color(0xFF0D9488).withValues(alpha: 0.16),
+                child: const Icon(Icons.tsunami, color: Color(0xFF0D9488)),
+              ),
+              title: const Text('Tsunami Awareness', style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: const Text('Natural warning signs and high-ground safety'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const TsunamiAwarenessScreen(),
                   ),
                 );
               },
