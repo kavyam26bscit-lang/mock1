@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'data/disasters_data.dart';
 import 'models/disaster.dart';
 import 'screens/encyclopedia_screen.dart';
+import 'screens/home_screen.dart';
 import 'screens/preparedness_screen.dart';
 import 'screens/saved_screen.dart';
 import 'services/storage_service.dart';
@@ -49,6 +50,13 @@ class _DisasteraAppState extends State<DisasteraApp> {
         disastersData.where((d) => _bookmarkedIds.contains(d.id)).toList();
 
     final destinations = <Widget>[
+      HomeScreen(
+        disasters: disastersData,
+        bookmarkedIds: _bookmarkedIds,
+        onToggleBookmark: _toggleBookmark,
+        onOpenEncyclopedia: () => setState(() => _selectedIndex = 1),
+        onOpenPreparedness: () => setState(() => _selectedIndex = 3),
+      ),
       EncyclopediaScreen(
         disasters: disastersData,
         bookmarkedIds: _bookmarkedIds,
@@ -58,7 +66,7 @@ class _DisasteraAppState extends State<DisasteraApp> {
         savedDisasters: bookmarkedDisasters,
         bookmarkedIds: _bookmarkedIds,
         onToggleBookmark: _toggleBookmark,
-        onBrowseAll: () => setState(() => _selectedIndex = 0),
+        onBrowseAll: () => setState(() => _selectedIndex = 1),
       ),
       PreparednessScreen(storage: _storage),
     ];
@@ -75,6 +83,11 @@ class _DisasteraAppState extends State<DisasteraApp> {
           selectedIndex: _selectedIndex,
           onDestinationSelected: (index) => setState(() => _selectedIndex = index),
           destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: 'Home',
+            ),
             NavigationDestination(
               icon: Icon(Icons.menu_book_outlined),
               selectedIcon: Icon(Icons.menu_book),

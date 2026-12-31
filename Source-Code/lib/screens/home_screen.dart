@@ -1,0 +1,193 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../models/disaster.dart';
+import 'disaster_detail_screen.dart';
+
+class HomeScreen extends StatelessWidget {
+  final List<Disaster> disasters;
+  final Set<String> bookmarkedIds;
+  final ValueChanged<String> onToggleBookmark;
+  final VoidCallback onOpenEncyclopedia;
+  final VoidCallback onOpenPreparedness;
+
+  const HomeScreen({
+    super.key,
+    required this.disasters,
+    required this.bookmarkedIds,
+    required this.onToggleBookmark,
+    required this.onOpenEncyclopedia,
+    required this.onOpenPreparedness,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final featured = disasters.take(3).toList();
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Disastera', style: TextStyle(fontWeight: FontWeight.w800)),
+        centerTitle: false,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  theme.colorScheme.primary,
+                  theme.colorScheme.primary.withValues(alpha: 0.8),
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Stay Informed. Stay Safe.',
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    color: theme.colorScheme.onPrimary,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Explore causes, warning signs, and step-by-step safety plans for ${disasters.length} major disasters.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onPrimary.withValues(alpha: 0.9),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                FilledButton.tonalIcon(
+                  onPressed: onOpenEncyclopedia,
+                  icon: const Icon(Icons.search),
+                  label: const Text('Search Encyclopedia'),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              leading: CircleAvatar(
+                backgroundColor: theme.colorScheme.secondaryContainer,
+                child: Icon(Icons.health_and_safety, color: theme.colorScheme.onSecondaryContainer),
+              ),
+              title: const Text('72-Hour Emergency Kit', style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: const Text('Check your essential supplies and readiness'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: onOpenPreparedness,
+            ),
+          ),
+          const SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Categories',
+                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+              ),
+              TextButton(
+                onPressed: onOpenEncyclopedia,
+                child: const Text('View all'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 96,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: DisasterCategory.values.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 10),
+              itemBuilder: (context, index) {
+                final cat = DisasterCategory.values[index];
+                final count = disasters.where((d) => d.category == cat).length;
+                return SizedBox(
+                  width: 128,
+                  child: Card(
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(18),
+                      onTap: onOpenEncyclopedia,
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Icon(cat.icon, color: cat.color, size: 24),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  cat.label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+                                ),
+                                Text(
+                                  '$count ${count == 1 ? 'entry' : 'entries'}',
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 20),
+          Text(
+            'Featured Guides',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          ...featured.map((disaster) {
+            final catColor = disaster.category.color;
+            return Card(
+              margin: const EdgeInsets.only(bottom: 10),
+              child: ListTile(
+                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                leading: Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    color: catColor.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(disaster.icon, color: catColor),
+                ),
+                title: Text(disaster.name, style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(disaster.subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => DisasterDetailScreen(
+                        disaster: disaster,
+                        isBookmarked: bookmarkedIds.contains(disaster.id),
+                        onToggleBookmark: () => onToggleBookmark(disaster.id),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            );
+          }),
+        ],
+      ),
+    );
+  }
+}
