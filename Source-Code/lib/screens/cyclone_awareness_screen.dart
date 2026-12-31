@@ -59,6 +59,8 @@ class CycloneAwarenessScreen extends StatelessWidget {
               'Stock 3–7 days of drinking water, non-perishable food, and essential medications.',
               'Fuel vehicles, charge power banks, and know your local evacuation zone.',
               'Trim dead tree branches near your roof and clear storm drains.',
+              'Fill clean containers with extra water for sanitation and set your fridge to its coldest setting.',
+              'Store IDs, insurance papers, and cash in a waterproof grab-and-go bag.',
             ],
           ),
           const SizedBox(height: 16),
