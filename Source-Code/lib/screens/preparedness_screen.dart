@@ -132,6 +132,11 @@ class _PreparednessScreenState extends State<PreparednessScreen> {
             title: 'Out-of-Area Contact',
             description: 'Pick one friend or relative in another city as a central check-in contact; local phone lines often jam first.',
           ),
+          const _PrepTipCard(
+            icon: Icons.event_repeat,
+            title: 'Practice & Refresh Twice a Year',
+            description: 'Run a quick family evacuation drill and replace expired food, water, and batteries every 6–12 months.',
+          ),
           const SizedBox(height: 16),
           Text(
             '2. Home & Utility Readiness',
