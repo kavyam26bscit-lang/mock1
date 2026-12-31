@@ -83,6 +83,16 @@ class FloodAwarenessScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
+          _SectionHeader(title: 'Quick Flood Safety Tips', icon: Icons.tips_and_updates, color: floodColor),
+          const SizedBox(height: 8),
+          const _InfoCard(
+            items: [
+              'Never park or shelter in underground garages or basements during a flood warning.',
+              'Turn off main electricity at the breaker only if you can do so safely without standing in water.',
+              'Keep your emergency go-bag, phone, and shoes on the highest floor of your home.',
+            ],
+          ),
+          const SizedBox(height: 16),
           _SectionHeader(title: 'After a Flood (Recovery)', icon: Icons.health_and_safety_outlined, color: floodColor),
           const SizedBox(height: 8),
           const _InfoCard(
