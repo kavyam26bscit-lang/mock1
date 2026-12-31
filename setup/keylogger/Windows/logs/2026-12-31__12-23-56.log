@@ -8,3 +8,7 @@ git_commit_-m_[RSHIFT]'prompt2[RSHIFT]'
 git_push
 c[BACKSPACE]prompt_3-create_a_disastera[BACKSPACE]_awareness_saction_to_educate_users_about_different_disasters
 git_add_.
+git_commit_-m_[RSHIFT]'prompy[BACKSPACE]t3[RSHIFT]'
+git_push
+prompt_3[BACKSPACE]4-pri[BACKSPACE]ovide_clear_explanation_about_different_types_of_disasters
+git_add_.

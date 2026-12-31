@@ -67,11 +67,80 @@ class _PreparednessScreenState extends State<PreparednessScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('72-Hour Emergency Kit', style: TextStyle(fontWeight: FontWeight.w800)),
+        title: const Text('Preparation Guide', style: TextStyle(fontWeight: FontWeight.w800)),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
+          Card(
+            color: theme.colorScheme.secondaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.shield, color: theme.colorScheme.onSecondaryContainer),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Before a Disaster Strikes',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: theme.colorScheme.onSecondaryContainer,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Preparing ahead of time reduces panic and keeps your household self-sufficient for at least 72 hours.',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSecondaryContainer,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            '1. Family & Communication Plan',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          const _PrepTipCard(
+            icon: Icons.groups,
+            title: 'Set Two Meeting Points',
+            description: 'Choose one spot right outside your home and another outside your neighborhood in case you cannot return.',
+          ),
+          const _PrepTipCard(
+            icon: Icons.contact_phone,
+            title: 'Out-of-Area Contact',
+            description: 'Pick one friend or relative in another city as a central check-in contact; local phone lines often jam first.',
+          ),
+          const SizedBox(height: 16),
+          Text(
+            '2. Home & Utility Readiness',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          const _PrepTipCard(
+            icon: Icons.power_off,
+            title: 'Know Your Shut-Off Valves',
+            description: 'Learn where and how to turn off your home\'s main gas, water, and electrical breakers safely.',
+          ),
+          const _PrepTipCard(
+            icon: Icons.folder_special,
+            title: 'Back Up Important Records',
+            description: 'Store copies of IDs, insurance policies, and medical records in a waterproof pouch and encrypted cloud storage.',
+          ),
+          const SizedBox(height: 16),
+          Text(
+            '3. 72-Hour Emergency Kit',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -121,6 +190,35 @@ class _PreparednessScreenState extends State<PreparednessScreen> {
             );
           }),
         ],
+      ),
+    );
+  }
+}
+
+class _PrepTipCard extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String description;
+
+  const _PrepTipCard({
+    required this.icon,
+    required this.title,
+    required this.description,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        leading: CircleAvatar(
+          backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.12),
+          child: Icon(icon, color: theme.colorScheme.primary),
+        ),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Text(description),
       ),
     );
   }
